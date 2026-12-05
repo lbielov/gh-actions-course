@@ -1,13 +1,24 @@
 name: 06 - Contexts
-run-name: My custom workflow run name - ${{runner.os}}
+run-name: 06 - Contexts | DEBUG - ${{inputs.debug}}
 
 on:
   push:
   workflow_dispatch:
+    inputs:
+      debug:
+        type: boolean
+        default: false
+
+env:
+  MY_WORKFLOW_VAR: "workflow"
+  MY_OVERWRITTEN_VAR: "workflow"
 
 jobs:
   echo-data:
     runs-on: ubuntu-latest
+    env:
+      MY_JOB_VAR: "job"
+      MY_OVERWRITTEN_VAR: "job"
     steps:
       - name: Display Information
         run: |
@@ -20,4 +31,11 @@ jobs:
           echo: "Run Number: ${{github.run_number}}"
       - name: Retrive Variables
         run: |
-          echo "Variable value: ${{vars.MY_VAR}}"
+          echo "Variable value: ${{vars.}}"
+      - name: Print Env Variables
+        env:
+          MY_JOB_VAR: "job"
+          MY_OVERWRITTEN_VAR: "job"
+        run: |
+          echo "Workflow Env Variable: ${{env.MY_WORKFLOW_VAR}}"
+          echo "Job Env Variable: ${{env.MY_JOB_VAR}}"
